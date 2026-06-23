@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+/* ----------------------------- design tokens ------------------------------ */
+@theme {
+  --color-ink: #0a0b0d;
+  --color-ink-2: #101216;
+  --color-surface: #15171c;
+  --color-surface-2: #1c2026;
+  --color-line: #2a2f37;
+  --color-line-2: #363c46;
+
+  --color-volt: #c2f73f;
+  --color-volt-dim: #a6db1f;
+  --color-cyan: #50d8ff;
+  --color-amber: #ffb84d;
+  --color-rose: #ff6b81;
+
+  --color-fg: #f3f5f7;
+  --color-muted: #9aa2af;
+  --color-faint: #69707c;
+
+  --font-display: "Sora", "Inter", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+
+  --radius-xl: 1.25rem;
+}
+
+/* -------------------------------- base ------------------------------------ */
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(80, 216, 255, 0.08), transparent 60%),
+      radial-gradient(900px 500px at -10% 10%, rgba(194, 247, 63, 0.07), transparent 55%),
+      var(--color-ink);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100dvh;
+  }
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    background: var(--color-volt);
+    color: #0a0b0d;
+  }
+  input, select, textarea {
+    font-family: inherit;
+  }
+}
+
+/* ----------------------------- components --------------------------------- */
+@layer components {
+  .card {
+    @apply rounded-2xl border border-line bg-surface/80 backdrop-blur-sm;
+  }
+
+  .btn,
+  .btn-primary,
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5
+      text-sm font-semibold transition active:scale-[0.98]
+      disabled:opacity-40 disabled:pointer-events-none;
+  }
+  .btn-primary {
+    @apply bg-volt text-ink hover:bg-volt-dim shadow-[0_8px_30px_-8px_rgba(194,247,63,0.5)];
+  }
+  .btn-ghost {
+    @apply border border-line bg-surface-2 text-fg hover:border-line-2 hover:bg-surface;
+  }
+  .btn-sm {
+    @apply px-3.5 py-1.5 text-xs;
+  }
+
+  .field {
+    @apply flex flex-col gap-1.5;
+  }
+  .label {
+    @apply text-xs font-medium uppercase tracking-wide text-muted;
+  }
+  .input {
+    @apply w-full rounded-xl border border-line bg-ink-2 px-3.5 py-2.5 text-sm
+      text-fg placeholder:text-faint outline-none transition
+      focus:border-volt/60 focus:ring-2 focus:ring-volt/15;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line
+      bg-surface-2 px-2.5 py-1 text-xs font-medium text-muted;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.18em] text-volt;
+  }
+}
+
+/* hide number input spinners for a cleaner look */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
