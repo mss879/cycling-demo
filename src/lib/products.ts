@@ -4,6 +4,7 @@ export interface Product {
   category: "Shoes" | "Helmets" | "Apparel" | "Components" | "Bikes" | "Accessories";
   price: number;
   emoji: string;
+  image: string;
   accent: string; // hex for the gradient tile
   tag?: "Best seller" | "New" | "Pro fit";
   rating: number; // 0-5
@@ -19,6 +20,7 @@ export const PRODUCTS: Product[] = [
     category: "Shoes",
     price: 219,
     emoji: "👟",
+    image: "/images/veloce_road_shoe.png",
     accent: "#c2f73f",
     tag: "Best seller",
     rating: 4.8,
@@ -32,6 +34,7 @@ export const PRODUCTS: Product[] = [
     category: "Helmets",
     price: 179,
     emoji: "🪖",
+    image: "/images/aether_helmet.png",
     accent: "#50d8ff",
     tag: "Pro fit",
     rating: 4.7,
@@ -45,6 +48,7 @@ export const PRODUCTS: Product[] = [
     category: "Apparel",
     price: 129,
     emoji: "🦺",
+    image: "/images/aerofit_jersey.png",
     accent: "#ffb84d",
     rating: 4.6,
     reviews: 145,
@@ -57,6 +61,7 @@ export const PRODUCTS: Product[] = [
     category: "Apparel",
     price: 149,
     emoji: "🩳",
+    image: "/images/endurance_bib.png",
     accent: "#ff6b81",
     rating: 4.9,
     reviews: 276,
@@ -69,6 +74,7 @@ export const PRODUCTS: Product[] = [
     category: "Accessories",
     price: 39,
     emoji: "🧤",
+    image: "/images/griptech_gloves.png",
     accent: "#c2f73f",
     rating: 4.5,
     reviews: 98,
@@ -81,6 +87,7 @@ export const PRODUCTS: Product[] = [
     category: "Bikes",
     price: 2400,
     emoji: "🚲",
+    image: "/images/cadence_sl_bike.png",
     accent: "#50d8ff",
     tag: "New",
     rating: 4.9,
@@ -94,6 +101,7 @@ export const PRODUCTS: Product[] = [
     category: "Bikes",
     price: 2100,
     emoji: "🪨",
+    image: "/images/cadence_gr_bike.png",
     accent: "#ffb84d",
     rating: 4.8,
     reviews: 51,
@@ -106,6 +114,7 @@ export const PRODUCTS: Product[] = [
     category: "Components",
     price: 549,
     emoji: "⚙️",
+    image: "/images/vector_pedals.png",
     accent: "#c2f73f",
     rating: 4.4,
     reviews: 87,
@@ -117,6 +126,7 @@ export const PRODUCTS: Product[] = [
     category: "Components",
     price: 279,
     emoji: "📟",
+    image: "/images/rideos_gps.png",
     accent: "#50d8ff",
     tag: "Best seller",
     rating: 4.7,
@@ -129,6 +139,7 @@ export const PRODUCTS: Product[] = [
     category: "Accessories",
     price: 89,
     emoji: "🕶️",
+    image: "/images/horizon_sunglasses.png",
     accent: "#ff6b81",
     rating: 4.6,
     reviews: 142,
@@ -140,6 +151,7 @@ export const PRODUCTS: Product[] = [
     category: "Accessories",
     price: 22,
     emoji: "🚰",
+    image: "/images/chillride_bottle.png",
     accent: "#ffb84d",
     rating: 4.5,
     reviews: 230,
@@ -151,6 +163,7 @@ export const PRODUCTS: Product[] = [
     category: "Components",
     price: 699,
     emoji: "🏋️",
+    image: "/images/velowatt_trainer.png",
     accent: "#c2f73f",
     tag: "New",
     rating: 4.7,

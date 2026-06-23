@@ -153,14 +153,13 @@ export function ShopGrid() {
                       key={product.id}
                       className="flex items-center gap-3 rounded-xl border border-line bg-surface p-3"
                     >
-                      <span
-                        className="grid h-12 w-12 shrink-0 place-items-center rounded-lg text-2xl"
-                        style={{
-                          background: `linear-gradient(135deg, ${product.accent}33, transparent)`,
-                        }}
-                      >
-                        {product.emoji}
-                      </span>
+                      <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg border border-line bg-surface-2">
+                        <img
+                          src={product.image}
+                          alt={product.name}
+                          className="h-full w-full object-cover"
+                        />
+                      </div>
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-semibold">
                           {product.name}
@@ -222,23 +221,32 @@ function ProductCard({
   onAdd: () => void;
 }) {
   return (
-    <div className="card group flex flex-col overflow-hidden">
-      <div
-        className="relative grid h-40 place-items-center"
-        style={{
-          background: `linear-gradient(135deg, ${product.accent}26, transparent 70%)`,
-        }}
-      >
-        <span className="text-6xl transition group-hover:scale-110">
-          {product.emoji}
-        </span>
+    <div className="card group flex flex-col overflow-hidden transition-all duration-350 hover:border-volt/35 hover:shadow-[0_12px_40px_-15px_rgba(0,85,255,0.08)] hover:-translate-y-1">
+      <div className="relative h-52 overflow-hidden bg-[#121316]">
+        {/* Glow overlay */}
+        <div
+          className="absolute inset-0 opacity-10 transition-opacity duration-300 group-hover:opacity-25"
+          style={{
+            background: `radial-gradient(circle at 50% 50%, ${product.accent}, transparent 70%)`,
+          }}
+        />
+        {/* Product image */}
+        <img
+          src={product.image}
+          alt={product.name}
+          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+        />
+        
+        {/* Visual overlay */}
+        <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent" />
+        
         {product.tag && (
-          <span className="absolute left-3 top-3 rounded-full bg-ink/80 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-fg">
+          <span className="absolute left-3 top-3 rounded-full bg-ink/90 px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider text-fg border border-line backdrop-blur-md">
             {product.tag}
           </span>
         )}
         {product.fitted && (
-          <span className="absolute right-3 top-3 rounded-full bg-volt/20 px-2 py-1 text-[10px] font-bold text-volt">
+          <span className="absolute right-3 top-3 rounded-full bg-volt/15 border border-volt/30 px-2.5 py-1 text-[9px] font-bold text-volt backdrop-blur-md">
             ✓ Fit-matched
           </span>
         )}

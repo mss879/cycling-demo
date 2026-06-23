@@ -2,22 +2,22 @@
 
 /* ----------------------------- design tokens ------------------------------ */
 @theme {
-  --color-ink: #0a0b0d;
-  --color-ink-2: #101216;
-  --color-surface: #15171c;
-  --color-surface-2: #1c2026;
-  --color-line: #2a2f37;
-  --color-line-2: #363c46;
+  --color-ink: #ffffff;
+  --color-ink-2: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-2: #f1f5f9;
+  --color-line: #e2e8f0;
+  --color-line-2: #cbd5e1;
 
-  --color-volt: #c2f73f;
-  --color-volt-dim: #a6db1f;
-  --color-cyan: #50d8ff;
-  --color-amber: #ffb84d;
-  --color-rose: #ff6b81;
+  --color-volt: #0055ff;
+  --color-volt-dim: #0044cc;
+  --color-cyan: #0ea5e9;
+  --color-amber: #f97316;
+  --color-rose: #ef4444;
 
-  --color-fg: #f3f5f7;
-  --color-muted: #9aa2af;
-  --color-faint: #69707c;
+  --color-fg: #0f172a;
+  --color-muted: #475569;
+  --color-faint: #94a3b8;
 
   --font-display: "Sora", "Inter", ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -30,12 +30,12 @@
 /* -------------------------------- base ------------------------------------ */
 @layer base {
   html {
-    color-scheme: dark;
+    color-scheme: light;
   }
   body {
     background:
-      radial-gradient(1200px 600px at 80% -10%, rgba(80, 216, 255, 0.08), transparent 60%),
-      radial-gradient(900px 500px at -10% 10%, rgba(194, 247, 63, 0.07), transparent 55%),
+      radial-gradient(1200px 600px at 80% -10%, rgba(0, 85, 255, 0.04), transparent 60%),
+      radial-gradient(900px 500px at -10% 10%, rgba(132, 204, 22, 0.03), transparent 55%),
       var(--color-ink);
     color: var(--color-fg);
     font-family: var(--font-sans);
@@ -48,7 +48,7 @@
   }
   ::selection {
     background: var(--color-volt);
-    color: #0a0b0d;
+    color: #ffffff;
   }
   input, select, textarea {
     font-family: inherit;
@@ -69,7 +69,7 @@
       disabled:opacity-40 disabled:pointer-events-none;
   }
   .btn-primary {
-    @apply bg-volt text-ink hover:bg-volt-dim shadow-[0_8px_30px_-8px_rgba(194,247,63,0.5)];
+    @apply bg-volt text-ink hover:bg-volt-dim shadow-[0_8px_30px_-8px_rgba(0,85,255,0.35)];
   }
   .btn-ghost {
     @apply border border-line bg-surface-2 text-fg hover:border-line-2 hover:bg-surface;
